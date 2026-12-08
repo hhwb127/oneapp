@@ -8,18 +8,15 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Generate Gradle wrapper jar
-        run: |
-          chmod +x gradlew
-          ./gradlew wrapper --gradle-version 8.2
-
       - name: Build debug APK
-        run: ./gradlew assembleDebug
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          arguments: assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
